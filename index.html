@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kayth Perfumería · Catálogo</title>
+<meta name="claude:search" content="Catálogo web de una perfumería con tarjetas de fragancias para mujer, hombre y unisex, filtros por familia olfativa, buscador y ficha con notas de salida, corazón y fondo. Se escoge el tamaño, se arma una bolsa y el pedido se envía completo por WhatsApp. Diseño elegante en morado profundo y dorado, con el logo de la marca sobre satín y frascos ilustrados.">
+<meta name="description" content="Kayth Perfumería: catálogo de perfumes. Mira las fragancias, escoge tu tamaño y pide por WhatsApp.">
+<link rel="icon" href="assets/favicon.png">
+<meta property="og:title" content="Kayth Perfumería">
+<meta property="og:image" content="assets/logo-hero.jpg">
+<meta name="theme-color" content="#14061c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+--bg:#0e0414;--ink:#f5eef7;--soft:#b9a5c4;
+--wine:#14061c;--wine2:#3c0d58;--blush:#1d0929;--card:#16071f;
+--line:#35184a;--rose:#e3c389;--rose2:#e3c389;--wa:#1fa855;--dark:#1a0824}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* barra superior */
+header{position:sticky;top:0;z-index:20;background:#0b0310ee;backdrop-filter:blur(8px);color:#f5eef7;border-bottom:1px solid #2a1238}
+header .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Cinzel,serif;font-size:22px;font-weight:600;letter-spacing:.04em;color:var(--rose);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.logo small{font:500 12px Manrope,sans-serif;letter-spacing:.2em;color:var(--soft);text-transform:none}
+header nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+header nav a{text-decoration:none;padding:10px 12px;border-radius:99px;font-size:15px}
+header nav a:hover{background:#ffffff1a}
+.bagbtn{display:flex;align-items:center;gap:8px;background:var(--rose);color:var(--dark);border:0;border-radius:99px;padding:10px 16px;font-weight:700;min-height:44px}
+.bagbtn b{background:var(--dark);color:#fff;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+@media(max-width:640px){header nav a{display:none}}
+
+/* portada */
+.hero{background:radial-gradient(110% 90% at 80% 45%,#5a1784 0%,var(--wine2) 30%,var(--wine) 70%);color:#f5eef7}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;min-height:min(78vh,620px);padding-block:40px}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero h1 i{font-weight:500;color:var(--rose)}
+.brand{font:600 15px Cinzel,serif;letter-spacing:.3em;color:var(--rose);margin-bottom:14px}
+.hero p{font-size:18px;max-width:30em;color:#d9c8e2;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;padding:12px 22px;font-weight:700;text-decoration:none;border:0;min-height:44px}
+.btn.rose{background:linear-gradient(135deg,#f3dcaa,#c9a15c);color:var(--dark)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.wa{background:var(--wa);color:#fff}
+.btn svg{width:20px;height:20px}
+.heroart img{width:100%;height:auto;max-height:560px;object-fit:cover;display:block;border-radius:28px;box-shadow:0 30px 60px -30px #000,0 0 0 1px #e3c38933}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;min-height:0}.heroart{order:-1;max-width:420px;margin:0 auto}}
+.sample{font-size:13px;color:#a993b5;margin-top:18px}
+
+/* pasos */
+.steps{background:var(--blush)}
+.steps .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding-block:28px}
+.steps div{display:flex;gap:14px;align-items:flex-start}
+.steps i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--wine2);color:var(--rose);display:grid;place-items:center;font:600 22px "Cormorant Garamond",serif;font-style:normal}
+.steps b{display:block}.steps span{color:var(--soft);font-size:15px}
+
+/* catálogo */
+#catalogo{padding-block:56px 40px}
+.head{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.head h2{font-size:clamp(34px,4.5vw,48px)}
+.head p{margin:6px 0 0;color:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{position:relative;flex:1 1 240px}
+.search input{width:100%;min-height:46px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);padding:10px 16px 10px 42px;font-size:16px}
+.search svg{position:absolute;left:15px;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--soft)}
+select{min-height:46px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);padding:8px 14px;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chips button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:9px 16px;min-height:44px;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:var(--dark);font-weight:700}
+.row2{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-bottom:18px}
+.row2 small{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:translate .2s,box-shadow .2s}
+.card:hover{translate:0 -3px;box-shadow:0 16px 34px -18px #000,0 0 0 1px #e3c38955}
+.card .pic{position:relative;aspect-ratio:1/1;border:0;padding:0;background:none;display:block;width:100%}
+.card .pic svg{width:100%;height:100%;display:block}
+.tag{position:absolute;left:12px;top:12px;background:var(--dark);color:var(--rose);font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:25px}
+.meta{font-size:13px;color:var(--soft)}
+.notes{font-size:14px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
+.price{font-weight:700;font-size:18px;color:var(--rose)}.price small{font-weight:500;color:var(--soft);font-size:13px}
+.add{border:0;background:var(--rose);color:var(--dark);border-radius:99px;padding:10px 16px;min-height:44px;font-weight:700}
+.empty{padding:40px;text-align:center;color:var(--soft);grid-column:1/-1}
+
+/* sobre / contacto */
+.about{background:linear-gradient(160deg,#2a0b3d,var(--wine));color:#f5eef7}
+.about .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;padding-block:52px}
+.about h2{font-size:clamp(32px,4vw,44px)}
+.about p{color:#d4c2de}
+.about ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.about li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff22;padding-bottom:10px}
+.about li span{color:var(--soft)}
+footer{background:#08020c;color:var(--soft);font-size:14px}
+footer .wrap{padding-block:20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+
+/* ventanas */
+.over{position:fixed;inset:0;background:#06010acc;z-index:40;display:grid;place-items:center;padding:16px}
+.over[hidden]{display:none}
+.modal{background:var(--card);color:var(--ink);border-radius:24px;width:min(860px,100%);max-height:calc(100dvh - 32px);overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);position:relative}
+.modal .art{background:var(--blush)}.modal .art svg{width:100%;height:100%;display:block}
+.modal .info{padding:26px 24px;display:flex;flex-direction:column;gap:12px}
+.modal h3{font-size:38px}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--dark);color:var(--rose);font-size:22px;z-index:2}
+.pyr{display:grid;gap:8px;margin:4px 0}
+.pyr div{display:grid;grid-template-columns:90px 1fr;gap:10px;font-size:15px;padding:8px 12px;border-radius:12px;background:var(--blush)}
+.pyr b{font-weight:700}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.sizes button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;min-height:44px;text-align:left;line-height:1.25}
+.sizes button small{display:block;color:var(--soft)}
+.sizes button[aria-pressed=true]{border-color:var(--rose2);box-shadow:inset 0 0 0 1.5px var(--rose2)}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:99px}
+.qty button{width:44px;height:44px;border:0;background:none;font-size:20px}
+.qty span{min-width:28px;text-align:center;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:680px){.modal{grid-template-columns:1fr}.modal .art{max-height:300px}}
+
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--card);z-index:50;display:flex;flex-direction:column;box-shadow:-20px 0 40px -20px #000a;translate:100% 0;transition:translate .25s}
+.panel.open{translate:0 0}
+.panel header{position:static;display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 20px;height:64px}
+.panel header h3{font-size:28px}
+.panel header button{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1a;color:#fff;font-size:22px}
+.items{flex:1;overflow:auto;padding:12px 20px;display:grid;gap:12px;align-content:start}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+.it svg{width:64px;height:64px;border-radius:12px;background:var(--blush)}
+.it b{display:block;font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.1}
+.it small{color:var(--soft)}
+.it .qty button{width:36px;height:36px}
+.pfoot{padding:16px 20px 20px;border-top:1px solid var(--line);display:grid;gap:12px}
+.pfoot label{font-size:14px;color:var(--soft)}
+.pfoot input{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:10px 14px;font-size:16px}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:700}
+.pfoot .btn{width:100%}
+.clear{background:none;border:0;color:var(--soft);text-decoration:underline;min-height:44px}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--wine2);color:#fff;padding:12px 18px;border-radius:14px;z-index:60;box-shadow:0 10px 30px -10px #000a;max-width:calc(100% - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -10px #000a}
+.fab svg{width:30px;height:30px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></symbol></svg>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><img src="assets/logo-k.jpg" alt="" width="40" height="40">Kayth</a>
+    <nav>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#contacto">Contacto</a>
+      <button class="bagbtn" id="bagbtn" type="button" aria-label="Ver mi pedido">Mi pedido <b id="bagn">0</b></button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="brand">KAYTH PERFUMERÍA</div>
+      <h1>Encuentra el aroma que <i>te queda a ti</i></h1>
+      <p>Fragancias para mujer, hombre y unisex. Mira las notas de cada perfume, escoge tu tamaño y haz tu pedido por WhatsApp en un solo mensaje.</p>
+      <div class="cta">
+        <a class="btn rose" href="#catalogo">Ver el catálogo</a>
+        <a class="btn ghost" href="#" data-gen><svg><use href="#wa"/></svg>Escríbenos</a>
+      </div>
+      <div class="sample">Perfumes y precios de ejemplo, listos para cambiar por los reales.</div>
+    </div>
+    <div class="heroart"><img src="assets/logo-hero.jpg" alt="Logo de Kayth Perfumería: una K dorada con tapa de frasco de perfume, sobre satín morado" width="590" height="660"></div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <div><i>1</i><p><b>Explora</b><span>Filtra por mujer, hombre o unisex y por familia de aroma.</span></p></div>
+    <div><i>2</i><p><b>Escoge tu tamaño</b><span>Abre cada perfume para ver sus notas y precios.</span></p></div>
+    <div><i>3</i><p><b>Pide por WhatsApp</b><span>Tu pedido completo llega en un solo mensaje.</span></p></div>
+  </div>
+</section>
+
+<main id="catalogo" class="wrap">
+  <div class="head">
+    <div><h2>Catálogo</h2><p id="countline"></p></div>
+    <div class="tools">
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Busca un perfume o una nota" aria-label="Buscar"></label>
+      <select id="sort" aria-label="Ordenar"><option value="dest">Destacados</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option><option value="az">Nombre A–Z</option></select>
+    </div>
+  </div>
+  <div class="chips" id="cats" role="group" aria-label="Para quién"></div>
+  <div class="row2"><div class="chips" id="fams" role="group" aria-label="Familia de aroma"></div></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="about" id="contacto">
+  <div class="wrap">
+    <div>
+      <h2>Sobre Kayth Perfumería</h2>
+      <p>Aquí va una frase sobre la tienda: desde cuándo vende, qué tipo de perfumes maneja y cómo es la entrega. La cambiamos cuando tengamos los datos reales.</p>
+      <a class="btn wa" href="#" data-gen><svg><use href="#wa"/></svg>Pedir por WhatsApp</a>
+    </div>
+    <ul>
+      <li><span>WhatsApp</span><b id="waline">Número pendiente</b></li>
+      <li><span>Entregas</span><b>Ciudad y horarios por confirmar</b></li>
+      <li><span>Pagos</span><b>Formas de pago por confirmar</b></li>
+      <li><span>Instagram</span><b>Cuenta por confirmar</b></li>
+    </ul>
+  </div>
+</section>
+<footer><div class="wrap"><span>Kayth Perfumería</span><span>Precios sujetos a disponibilidad.</span></div></footer>
+
+<a class="fab" href="#" data-gen aria-label="Escribir por WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<div class="over" id="over" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mname">
+    <button class="x" id="mx" type="button" aria-label="Cerrar">×</button>
+    <div class="art" id="mart"></div>
+    <div class="info">
+      <div class="meta" id="mmeta"></div>
+      <h3 id="mname"></h3>
+      <p id="mdesc" style="margin:0"></p>
+      <div class="pyr" id="mpyr"></div>
+      <b>Tamaño</b>
+      <div class="sizes" id="msizes"></div>
+      <div class="actions">
+        <div class="qty"><button type="button" id="mminus" aria-label="Menos">−</button><span id="mq">1</span><button type="button" id="mplus" aria-label="Más">+</button></div>
+        <button class="btn rose" type="button" id="madd">Agregar al pedido</button>
+      </div>
+      <a class="btn wa" id="mwa" href="#"><svg><use href="#wa"/></svg>Pedir solo este por WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<aside class="panel" id="panel" aria-label="Mi pedido">
+  <header><h3>Mi pedido</h3><button type="button" id="pclose" aria-label="Cerrar">×</button></header>
+  <div class="items" id="items"></div>
+  <div class="pfoot">
+    <label for="cname">Tu nombre (opcional)</label>
+    <input id="cname" type="text" autocomplete="name" placeholder="Para saber quién pide">
+    <div class="total"><span>Total</span><span id="ptotal">$0</span></div>
+    <a class="btn wa" id="psend" href="#"><svg><use href="#wa"/></svg>Enviar pedido por WhatsApp</a>
+    <button class="clear" type="button" id="pclear">Vaciar pedido</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ====== DATOS DE LA TIENDA: cambia esto ====== */
+const TIENDA = {
+  nombre: 'Kayth Perfumería',
+  whatsapp: '573215208606'  // número con indicativo, solo dígitos, p. ej. '573001234567'
+};
+
+/* Productos de ejemplo. Cambia nombres, notas, tamaños y precios por los reales.
+   para: mujer | hombre | unisex · fam: floral, dulce, amaderado, citrico, oriental, fresco
+   forma: alto | redondo | cuadrado | gota · color: tono del frasco */
+const P = [
+  {id:'rosa-velada', n:'Rosa Velada', para:'mujer', fam:'floral', tag:'Más vendido', forma:'alto', color:['#ffd0da','#ff9db2','#e0577a'],
+   d:'Romántico y suave, para el día a día.', s:'Bergamota, pera', c:'Rosa, peonía', f:'Almizcle blanco', t:[['30 ml',65000],['50 ml',95000],['100 ml',150000]]},
+  {id:'ambar-noir', n:'Ámbar Noir', para:'unisex', fam:'oriental', tag:'Nuevo', forma:'cuadrado', color:['#ffe6c9','#f6c48e','#b9763a'],
+   d:'Cálido y envolvente, ideal para la noche.', s:'Pimienta rosa', c:'Ámbar, incienso', f:'Vainilla, sándalo', t:[['50 ml',120000],['100 ml',185000]]},
+  {id:'cedro-azul', n:'Cedro Azul', para:'hombre', fam:'amaderado', forma:'cuadrado', color:['#cfe0ff','#7fa3e0','#33528f'],
+   d:'Elegante y seguro, para la oficina o una cita.', s:'Limón, cardamomo', c:'Lavanda, cedro', f:'Vetiver, ámbar gris', t:[['50 ml',110000],['100 ml',170000]]},
+  {id:'vainilla-dulce', n:'Vainilla Dulce', para:'mujer', fam:'dulce', tag:'Más vendido', forma:'redondo', color:['#fff1dc','#f7d6a8','#d69a5a'],
+   d:'Dulce y cálido, deja estela.', s:'Mandarina', c:'Caramelo, flor de azahar', f:'Vainilla, haba tonka', t:[['30 ml',60000],['50 ml',90000],['100 ml',140000]]},
+  {id:'brisa-citrica', n:'Brisa Cítrica', para:'unisex', fam:'citrico', forma:'alto', color:['#f4ffd0','#d7ef7a','#8fb22e'],
+   d:'Fresco y limpio, perfecto para el calor.', s:'Limón, toronja', c:'Neroli, té verde', f:'Almizcle', t:[['50 ml',80000],['100 ml',125000]]},
+  {id:'oud-real', n:'Oud Real', para:'hombre', fam:'oriental', tag:'Árabe', forma:'gota', color:['#e7c9b8','#a86a4c','#5a2a18'],
+   d:'Intenso y duradero, estilo árabe.', s:'Azafrán', c:'Oud, rosa', f:'Cuero, pachulí', t:[['100 ml',160000]]},
+  {id:'jazmin-noche', n:'Jazmín de Noche', para:'mujer', fam:'floral', forma:'gota', color:['#f2e6ff','#c9a8f0','#8558c4'],
+   d:'Floral intenso y sensual.', s:'Grosella negra', c:'Jazmín, tuberosa', f:'Ámbar, vainilla', t:[['50 ml',105000],['100 ml',160000]]},
+  {id:'marea', n:'Marea', para:'hombre', fam:'fresco', tag:'Nuevo', forma:'alto', color:['#d6fbff','#7fd6e6','#2b8fa8'],
+   d:'Acuático y deportivo.', s:'Notas marinas, menta', c:'Salvia, geranio', f:'Madera de cedro', t:[['50 ml',85000],['100 ml',130000]]},
+  {id:'pachuli-terra', n:'Pachulí Terra', para:'unisex', fam:'amaderado', forma:'redondo', color:['#e3ecd6','#9fb380','#566b3a'],
+   d:'Terroso y moderno, para quien quiere destacar.', s:'Bergamota', c:'Pachulí, iris', f:'Musgo, vetiver', t:[['50 ml',115000],['100 ml',175000]]},
+  {id:'cereza-chic', n:'Cereza Chic', para:'mujer', fam:'dulce', forma:'cuadrado', color:['#ffd6de','#f07a95','#b02a4c'],
+   d:'Juvenil, frutal y divertido.', s:'Cereza, frambuesa', c:'Almendra', f:'Praliné, almizcle', t:[['30 ml',55000],['50 ml',85000]]},
+  {id:'tabaco-miel', n:'Tabaco y Miel', para:'hombre', fam:'dulce', forma:'gota', color:['#f6e0c0','#d49a55','#7a4a1c'],
+   d:'Cálido y especiado, muy de noche.', s:'Canela', c:'Tabaco, miel', f:'Cacao, haba tonka', t:[['50 ml',125000],['100 ml',190000]]},
+  {id:'te-blanco', n:'Té Blanco', para:'unisex', fam:'fresco', forma:'redondo', color:['#f7f7f2','#e2e0d3','#a8a48c'],
+   d:'Limpio y suave, huele a ropa recién lavada.', s:'Té blanco, limón', c:'Jazmín', f:'Almizcle blanco', t:[['30 ml',50000],['100 ml',115000]]}
+];
+
+const CATS = [['todos','Todos'],['mujer','Mujer'],['hombre','Hombre'],['unisex','Unisex']];
+const FAMS = [['todas','Todas las familias'],['floral','Floral'],['dulce','Dulce'],['amaderado','Amaderado'],['oriental','Oriental'],['citrico','Cítrico'],['fresco','Fresco']];
+const FAMN = Object.fromEntries(FAMS), CATN = Object.fromEntries(CATS);
+
+const $ = i => document.getElementById(i);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cop = n => '$' + n.toLocaleString('es-CO');
+const nombre = TIENDA.nombre || 'Nombre de la perfumería';
+if (TIENDA.whatsapp) $('waline').textContent = '+' + TIENDA.whatsapp.replace(/^(\d{2})(\d{3})(\d{3})(\d+)$/, '$1 $2 $3 $4');
+
+/* frasco ilustrado */
+function bottle(p, uid){
+  const [a,b,c] = p.color, g = 'g'+uid, k = 'k'+uid;
+  const cap = `<linearGradient id="${k}" x1="0" x2="1"><stop offset="0" stop-color="#e9d6b0"/><stop offset=".5" stop-color="#fff6e4"/><stop offset="1" stop-color="#a88a58"/></linearGradient>`;
+  const grad = `<linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+  let body;
+  if (p.forma === 'redondo') body = `<rect x="88" y="44" width="24" height="30" rx="12" fill="url(#${k})"/><rect x="92" y="72" width="16" height="12" fill="#e2cfa6"/><circle cx="100" cy="134" r="56" fill="url(#${g})"/><ellipse cx="76" cy="118" rx="7" ry="24" fill="#fff" opacity=".5"/>`;
+  else if (p.forma === 'cuadrado') body = `<rect x="84" y="40" width="32" height="30" rx="4" fill="url(#${k})"/><rect x="92" y="70" width="16" height="12" fill="#e2cfa6"/><rect x="52" y="82" width="96" height="100" rx="14" fill="url(#${g})"/><rect x="62" y="92" width="10" height="80" rx="5" fill="#fff" opacity=".5"/>`;
+  else if (p.forma === 'gota') body = `<path d="M100 36 q10 0 10 10 v16 h-20 v-16 q0-10 10-10Z" fill="url(#${k})"/><rect x="93" y="62" width="14" height="12" fill="#e2cfa6"/><path d="M100 74 C60 110 48 140 54 160 a46 30 0 0 0 92 0 C152 140 140 110 100 74Z" fill="url(#${g})"/><ellipse cx="76" cy="146" rx="6" ry="18" fill="#fff" opacity=".5"/>`;
+  else body = `<rect x="86" y="30" width="28" height="34" rx="5" fill="url(#${k})"/><rect x="92" y="64" width="16" height="12" fill="#e2cfa6"/><rect x="64" y="76" width="72" height="110" rx="18" fill="url(#${g})"/><rect x="72" y="86" width="9" height="90" rx="4.5" fill="#fff" opacity=".5"/>`;
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="Frasco de ${esc(p.n)}"><defs>${grad}${cap}</defs><rect width="200" height="200" fill="${a}" opacity=".35"/><circle cx="100" cy="120" r="80" fill="${b}" opacity=".18"/><ellipse cx="100" cy="190" rx="54" ry="6" fill="#2a0a17" opacity=".15"/>${body}</svg>`;
+}
+
+/* filtros */
+let cat = 'todos', fam = 'todas', q = '', sort = 'dest';
+const chips = (el, list, cur) => el.innerHTML = list.map(([v,l]) => `<button type="button" data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join('');
+chips($('cats'), CATS, cat); chips($('fams'), FAMS, fam);
+$('cats').onclick = e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.v; chips($('cats'), CATS, cat); draw(); };
+$('fams').onclick = e => { const b = e.target.closest('button'); if (!b) return; fam = b.dataset.v; chips($('fams'), FAMS, fam); draw(); };
+$('q').oninput = e => { q = e.target.value.trim().toLowerCase(); draw(); };
+$('sort').onchange = e => { sort = e.target.value; draw(); };
+
+const minP = p => Math.min(...p.t.map(x => x[1]));
+function draw(){
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const qq = norm(q);
+  let list = P.filter(p => (cat==='todos'||p.para===cat) && (fam==='todas'||p.fam===fam) && (!qq || norm([p.n,p.d,p.s,p.c,p.f,FAMN[p.fam]].join(' ')).includes(qq)));
+  if (sort==='asc') list.sort((a,b)=>minP(a)-minP(b));
+  if (sort==='desc') list.sort((a,b)=>minP(b)-minP(a));
+  if (sort==='az') list.sort((a,b)=>a.n.localeCompare(b.n,'es'));
+  $('countline').textContent = list.length + (list.length===1 ? ' fragancia' : ' fragancias') + ' · productos de ejemplo';
+  $('grid').innerHTML = list.length ? list.map(p => `
+    <article class="card">
+      <button class="pic" type="button" data-open="${p.id}" aria-label="Ver ${esc(p.n)}">${bottle(p,'c'+p.id)}${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}</button>
+      <div class="body">
+        <div class="meta">${CATN[p.para]} · ${FAMN[p.fam]}</div>
+        <h3>${esc(p.n)}</h3>
+        <div class="notes">${esc(p.c)} · ${esc(p.f)}</div>
+        <div class="foot"><div class="price"><small>${p.t.length>1?'desde ':''}</small>${cop(minP(p))}</div><button class="add" type="button" data-open="${p.id}">Ver y pedir</button></div>
+      </div>
+    </article>`).join('') : '<p class="empty">No encontramos perfumes con ese filtro. Prueba con otra búsqueda.</p>';
+}
+$('grid').onclick = e => { const b = e.target.closest('[data-open]'); if (b) openP(b.dataset.open); };
+
+/* WhatsApp */
+const waUrl = t => 'https://api.whatsapp.com/send?' + (TIENDA.whatsapp ? 'phone=' + TIENDA.whatsapp + '&' : '') + 'text=' + encodeURIComponent(t);
+let tt;
+function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(()=>el.classList.remove('on'), 2600); }
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-gen]');
+  if (g) g.href = waUrl('Hola, quiero información sobre sus perfumes.');
+  const a = e.target.closest('a[href^="https://api.whatsapp.com"]');
+  if (a || g) toast(TIENDA.whatsapp ? 'Abriendo WhatsApp…' : 'Abriendo WhatsApp. El número de la tienda aún no está configurado.');
+}, true);
+
+/* ficha del perfume */
+let cur = null, size = 0, qty = 1, lastFocus = null;
+function openP(id){
+  cur = P.find(p => p.id===id); if (!cur) return;
+  size = 0; qty = 1; lastFocus = document.activeElement;
+  $('mart').innerHTML = bottle(cur, 'm');
+  $('mmeta').textContent = CATN[cur.para] + ' · ' + FAMN[cur.fam] + (cur.tag ? ' · ' + cur.tag : '');
+  $('mname').textContent = cur.n; $('mdesc').textContent = cur.d;
+  $('mpyr').innerHTML = [['Salida',cur.s],['Corazón',cur.c],['Fondo',cur.f]].map(([k,v])=>`<div><b>${k}</b><span>${esc(v)}</span></div>`).join('');
+  drawM(); $('over').hidden = false; document.body.style.overflow = 'hidden'; $('mx').focus();
+}
+function drawM(){
+  $('msizes').innerHTML = cur.t.map(([l,v],i)=>`<button type="button" data-i="${i}" aria-pressed="${i===size}">${esc(l)}<small>${cop(v)}</small></button>`).join('');
+  $('mq').textContent = qty;
+  const [l,v] = cur.t[size];
+  $('madd').textContent = 'Agregar · ' + cop(v*qty);
+  $('mwa').href = waUrl(`Hola${TIENDA.nombre?' '+TIENDA.nombre:''}, quiero pedir:\n• ${qty} × ${cur.n} (${l}) — ${cop(v*qty)}\n\n¿Está disponible?`);
+}
+$('msizes').onclick = e => { const b = e.target.closest('button'); if (b){ size = +b.dataset.i; drawM(); } };
+$('mminus').onclick = () => { if (qty>1){ qty--; drawM(); } };
+$('mplus').onclick = () => { if (qty<20){ qty++; drawM(); } };
+function closeM(){ $('over').hidden = true; document.body.style.overflow = ''; lastFocus?.focus?.(); }
+$('mx').onclick = closeM;
+$('over').onclick = e => { if (e.target===$('over')) closeM(); };
+$('madd').onclick = () => { addCart(cur.id, size, qty); closeM(); toast(cur.n + ' agregado a tu pedido'); };
+
+/* pedido */
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('perf-cart')||'[]').filter(x => P.some(p=>p.id===x.id)); } catch(e){ cart = []; }
+const save = () => { try { localStorage.setItem('perf-cart', JSON.stringify(cart)); } catch(e){} };
+function addCart(id,i,n){ const f = cart.find(x=>x.id===id&&x.i===i); if (f) f.n = Math.min(20, f.n+n); else cart.push({id,i,n}); save(); drawCart(); }
+function drawCart(){
+  const rows = cart.map(x => ({...x, p:P.find(p=>p.id===x.id)})).filter(x=>x.p && x.p.t[x.i]);
+  const total = rows.reduce((s,x)=>s + x.p.t[x.i][1]*x.n, 0);
+  $('bagn').textContent = rows.reduce((s,x)=>s+x.n,0);
+  $('ptotal').textContent = cop(total);
+  $('items').innerHTML = rows.length ? rows.map((x,k)=>`
+    <div class="it">${bottle(x.p,'i'+k)}<div><b>${esc(x.p.n)}</b><small>${esc(x.p.t[x.i][0])} · ${cop(x.p.t[x.i][1])}</small></div>
+    <div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="Menos">−</button><span>${x.n}</span><button type="button" data-k="${k}" data-d="1" aria-label="Más">+</button></div></div>`).join('')
+    : '<p class="empty" style="padding:30px 0">Tu pedido está vacío. Abre un perfume y agrégalo.</p>';
+  const nm = $('cname').value.trim();
+  const txt = `Hola${TIENDA.nombre?' '+TIENDA.nombre:''}, quiero hacer este pedido:\n\n` + rows.map(x=>`• ${x.n} × ${x.p.n} (${x.p.t[x.i][0]}) — ${cop(x.p.t[x.i][1]*x.n)}`).join('\n') + `\n\nTotal: ${cop(total)}` + (nm ? `\nNombre: ${nm}` : '') + `\n\n¿Me confirman disponibilidad y entrega?`;
+  $('psend').href = rows.length ? waUrl(txt) : '#';
+  $('psend').setAttribute('aria-disabled', !rows.length);
+  $('psend').style.opacity = rows.length ? 1 : .5;
+}
+$('items').onclick = e => { const b = e.target.closest('button[data-k]'); if (!b) return; const rows = cart; const x = rows[+b.dataset.k]; x.n += +b.dataset.d; if (x.n<=0) rows.splice(+b.dataset.k,1); save(); drawCart(); };
+$('psend').onclick = e => { if (!cart.length){ e.preventDefault(); toast('Agrega al menos un perfume'); } };
+$('cname').oninput = drawCart;
+$('pclear').onclick = () => { cart = []; save(); drawCart(); };
+const openPanel = () => { $('panel').classList.add('open'); $('pclose').focus(); };
+$('bagbtn').onclick = openPanel;
+$('pclose').onclick = () => { $('panel').classList.remove('open'); $('bagbtn').focus(); };
+document.addEventListener('keydown', e => { if (e.key==='Escape'){ if (!$('over').hidden) closeM(); else $('panel').classList.remove('open'); } });
+
+draw(); drawCart();
+}
+</script>
+</body>
+</html>
