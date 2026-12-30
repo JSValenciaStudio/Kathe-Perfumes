@@ -8,7 +8,8 @@
 <meta name="description" content="Kayth Perfumería: catálogo de perfumes. Mira las fragancias, escoge tu tamaño y pide por WhatsApp.">
 <link rel="icon" href="assets/favicon.png">
 <meta property="og:title" content="Kayth Perfumería">
-<meta property="og:image" content="assets/logo-hero.jpg">
+<meta property="og:image" content="https://jsvalenciastudio.github.io/Kathe-Perfumes/assets/logo-hero.jpg">
+<meta property="og:description" content="Mira las fragancias, escoge tu tamaño y pide por WhatsApp.">
 <meta name="theme-color" content="#14061c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +63,7 @@ header nav a:hover{background:#ffffff1a}
 .steps .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding-block:28px}
 .steps div{display:flex;gap:14px;align-items:flex-start}
 .steps i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--wine2);color:var(--rose);display:grid;place-items:center;font:600 22px "Cormorant Garamond",serif;font-style:normal}
-.steps b{display:block}.steps span{color:var(--soft);font-size:15px}
+.steps p{margin:0}.steps b{display:block}.steps span{color:var(--soft);font-size:15px}
 
 /* catálogo */
 #catalogo{padding-block:56px 40px}
@@ -92,6 +93,9 @@ select{min-height:46px;border-radius:99px;border:1.5px solid var(--line);backgro
 .card .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
 .price{font-weight:700;font-size:18px;color:var(--rose)}.price small{font-weight:500;color:var(--soft);font-size:13px}
 .add{border:0;background:var(--rose);color:var(--dark);border-radius:99px;padding:10px 16px;min-height:44px;font-weight:700}
+.pic img,.art img,.it img{width:100%;height:100%;object-fit:cover;display:block}
+.it img{width:64px;height:64px;border-radius:12px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{border-radius:18px}.card .body{padding:12px}.card h3{font-size:21px}.card .foot{flex-direction:column;align-items:stretch}.add{padding:10px 8px}.tag{left:8px;top:8px;font-size:11px;padding:4px 8px}.fab{width:52px;height:52px}footer .wrap{padding-bottom:84px}}
 .empty{padding:40px;text-align:center;color:var(--soft);grid-column:1/-1}
 
 /* sobre / contacto */
@@ -126,8 +130,8 @@ footer .wrap{padding-block:20px;display:flex;flex-wrap:wrap;gap:10px;justify-con
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 @media(max-width:680px){.modal{grid-template-columns:1fr}.modal .art{max-height:300px}}
 
-.panel{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--card);z-index:50;display:flex;flex-direction:column;box-shadow:-20px 0 40px -20px #000a;translate:100% 0;transition:translate .25s}
-.panel.open{translate:0 0}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--card);z-index:50;display:flex;flex-direction:column;box-shadow:-20px 0 40px -20px #000a;translate:100% 0;visibility:hidden;transition:translate .25s,visibility .25s}
+.panel.open{translate:0 0;visibility:visible}
 .panel header{position:static;display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 20px;height:64px}
 .panel header h3{font-size:28px}
 .panel header button{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1a;color:#fff;font-size:22px}
@@ -263,7 +267,8 @@ const TIENDA = {
 
 /* Productos de ejemplo. Cambia nombres, notas, tamaños y precios por los reales.
    para: mujer | hombre | unisex · fam: floral, dulce, amaderado, citrico, oriental, fresco
-   forma: alto | redondo | cuadrado | gota · color: tono del frasco */
+   forma: alto | redondo | cuadrado | gota · color: tono del frasco
+   foto (opcional): 'assets/nombre.jpg'; si está, se muestra en lugar del frasco dibujado */
 const P = [
   {id:'rosa-velada', n:'Rosa Velada', para:'mujer', fam:'floral', tag:'Más vendido', forma:'alto', color:['#ffd0da','#ff9db2','#e0577a'],
    d:'Romántico y suave, para el día a día.', s:'Bergamota, pera', c:'Rosa, peonía', f:'Almizcle blanco', t:[['30 ml',65000],['50 ml',95000],['100 ml',150000]]},
@@ -303,6 +308,7 @@ if (TIENDA.whatsapp) $('waline').textContent = '+' + TIENDA.whatsapp.replace(/^(
 
 /* frasco ilustrado */
 function bottle(p, uid){
+  if (p.foto) return `<img src="${esc(p.foto)}" alt="${esc(p.n)}" loading="lazy">`;
   const [a,b,c] = p.color, g = 'g'+uid, k = 'k'+uid;
   const cap = `<linearGradient id="${k}" x1="0" x2="1"><stop offset="0" stop-color="#e9d6b0"/><stop offset=".5" stop-color="#fff6e4"/><stop offset="1" stop-color="#a88a58"/></linearGradient>`;
   const grad = `<linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
@@ -384,7 +390,7 @@ $('madd').onclick = () => { addCart(cur.id, size, qty); closeM(); toast(cur.n + 
 
 /* pedido */
 let cart = [];
-try { cart = JSON.parse(localStorage.getItem('perf-cart')||'[]').filter(x => P.some(p=>p.id===x.id)); } catch(e){ cart = []; }
+try { cart = JSON.parse(localStorage.getItem('perf-cart')||'[]').filter(x => P.some(p => p.id===x.id && p.t[x.i])); } catch(e){ cart = []; }
 const save = () => { try { localStorage.setItem('perf-cart', JSON.stringify(cart)); } catch(e){} };
 function addCart(id,i,n){ const f = cart.find(x=>x.id===id&&x.i===i); if (f) f.n = Math.min(20, f.n+n); else cart.push({id,i,n}); save(); drawCart(); }
 function drawCart(){
