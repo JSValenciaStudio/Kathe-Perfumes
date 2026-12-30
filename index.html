@@ -96,6 +96,14 @@ select{min-height:46px;border-radius:99px;border:1.5px solid var(--line);backgro
 .pic img,.art img,.it img{width:100%;height:100%;object-fit:cover;display:block}
 .it img{width:64px;height:64px;border-radius:12px}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{border-radius:18px}.card .body{padding:12px}.card h3{font-size:21px}.card .foot{flex-direction:column;align-items:stretch}.add{padding:10px 8px}.tag{left:8px;top:8px;font-size:11px;padding:4px 8px}.fab{width:52px;height:52px}footer .wrap{padding-bottom:84px}}
+.ac{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:3px}
+.ac li{min-width:min-content;color:#1a0824;font-size:12px;font-weight:700;line-height:1.2;padding:3px 8px;border-radius:0 99px 99px 0;white-space:nowrap}
+#mac li{font-size:13px;padding:4px 10px}#macw[hidden]{display:none}
+.dec{display:block;font-size:12px;font-weight:500;color:var(--soft)}
+.dnote{margin:0 0 18px;font-size:14px;color:var(--soft)}.dnote b{color:var(--rose)}
+.cot{margin-top:36px;padding:26px;border-radius:22px;border:1px solid var(--line);background:var(--blush);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;align-items:center}
+.cot h2{font-size:30px}.cot p{margin:6px 0 0;color:var(--soft)}
+.cotr{display:flex;flex-wrap:wrap;gap:10px}.cotr input{flex:1 1 180px;min-height:46px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);padding:10px 16px;font-size:16px}
 .empty{padding:40px;text-align:center;color:var(--soft);grid-column:1/-1}
 
 /* sobre / contacto */
@@ -147,7 +155,7 @@ footer .wrap{padding-block:20px;display:flex;flex-wrap:wrap;gap:10px;justify-con
 .total{display:flex;justify-content:space-between;font-size:20px;font-weight:700}
 .pfoot .btn{width:100%}
 .clear{background:none;border:0;color:var(--soft);text-decoration:underline;min-height:44px}
-.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--wine2);color:#fff;padding:12px 18px;border-radius:14px;z-index:60;box-shadow:0 10px 30px -10px #000a;max-width:calc(100% - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast{position:fixed;left:50%;top:76px;translate:-50% 0;background:var(--wine2);color:#fff;padding:12px 18px;border-radius:14px;z-index:60;box-shadow:0 10px 30px -10px #000a;max-width:calc(100% - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 .fab{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -10px #000a}
 .fab svg{width:30px;height:30px}
@@ -201,8 +209,13 @@ footer .wrap{padding-block:20px;display:flex;flex-wrap:wrap;gap:10px;justify-con
     </div>
   </div>
   <div class="chips" id="cats" role="group" aria-label="Para quién"></div>
-  <div class="row2"><div class="chips" id="fams" role="group" aria-label="Familia de aroma"></div></div>
+  <div class="row2"><div class="chips" id="fams" role="group" aria-label="Familia de aroma"></div><div class="chips"><button type="button" id="decs" aria-pressed="false">Con decant</button></div></div>
+  <p class="dnote">Un <b>decant</b> es una muestra de 5 o 10 ml del perfume, para probarlo antes de comprar el frasco.</p>
   <div class="grid" id="grid"></div>
+  <form class="cot" id="cotiza">
+    <div><h2>¿No ves el perfume que buscas?</h2><p>Escríbenos cuál es y te lo cotizamos.</p></div>
+    <div class="cotr"><input id="cotq" type="text" placeholder="Nombre del perfume" aria-label="Nombre del perfume que buscas"><button class="btn wa" type="submit"><svg><use href="#wa"/></svg>Cotizar</button></div>
+  </form>
 </main>
 
 <section class="about" id="contacto">
@@ -232,6 +245,7 @@ footer .wrap{padding-block:20px;display:flex;flex-wrap:wrap;gap:10px;justify-con
       <div class="meta" id="mmeta"></div>
       <h3 id="mname"></h3>
       <p id="mdesc" style="margin:0"></p>
+      <div id="macw"><b>Acordes principales</b><ul class="ac" id="mac"></ul></div>
       <div class="pyr" id="mpyr"></div>
       <b>Tamaño</b>
       <div class="sizes" id="msizes"></div>
@@ -268,35 +282,61 @@ const TIENDA = {
 /* Productos de ejemplo. Cambia nombres, notas, tamaños y precios por los reales.
    para: mujer | hombre | unisex · fam: floral, dulce, amaderado, citrico, oriental, fresco
    forma: alto | redondo | cuadrado | gota · color: tono del frasco
-   foto (opcional): 'assets/nombre.jpg'; si está, se muestra en lugar del frasco dibujado */
+   foto (opcional): 'assets/nombre.jpg'; si está, se muestra en lugar del frasco dibujado
+   ac: acordes principales, del más fuerte al más suave (la barra se dibuja sola)
+   rec: true si es recomendado · dec (opcional): decants [tamaño, precio]
+   alt (opcional): 'Perfume de diseñador' al que se parece, sale como "Alternativa a …" */
 const P = [
   {id:'rosa-velada', n:'Rosa Velada', para:'mujer', fam:'floral', tag:'Más vendido', forma:'alto', color:['#ffd0da','#ff9db2','#e0577a'],
-   d:'Romántico y suave, para el día a día.', s:'Bergamota, pera', c:'Rosa, peonía', f:'Almizcle blanco', t:[['30 ml',65000],['50 ml',95000],['100 ml',150000]]},
+   d:'Romántico y suave, para el día a día.', s:'Bergamota, pera', c:'Rosa, peonía', f:'Almizcle blanco', t:[['30 ml',65000],['50 ml',95000],['100 ml',150000]],
+   ac:'rosas, floral, atalcado, almizclado, afrutado', rec:true, dec:[['5 ml',20000],['10 ml',35000]]},
   {id:'ambar-noir', n:'Ámbar Noir', para:'unisex', fam:'oriental', tag:'Nuevo', forma:'cuadrado', color:['#ffe6c9','#f6c48e','#b9763a'],
-   d:'Cálido y envolvente, ideal para la noche.', s:'Pimienta rosa', c:'Ámbar, incienso', f:'Vainilla, sándalo', t:[['50 ml',120000],['100 ml',185000]]},
+   d:'Cálido y envolvente, ideal para la noche.', s:'Pimienta rosa', c:'Ámbar, incienso', f:'Vainilla, sándalo', t:[['50 ml',120000],['100 ml',185000]],
+   ac:'ámbar, cálido especiado, avainillado, amaderado, ahumado', rec:true, dec:[['5 ml',20000],['10 ml',35000]]},
   {id:'cedro-azul', n:'Cedro Azul', para:'hombre', fam:'amaderado', forma:'cuadrado', color:['#cfe0ff','#7fa3e0','#33528f'],
-   d:'Elegante y seguro, para la oficina o una cita.', s:'Limón, cardamomo', c:'Lavanda, cedro', f:'Vetiver, ámbar gris', t:[['50 ml',110000],['100 ml',170000]]},
+   d:'Elegante y seguro, para la oficina o una cita.', s:'Limón, cardamomo', c:'Lavanda, cedro', f:'Vetiver, ámbar gris', t:[['50 ml',110000],['100 ml',170000]],
+   ac:'amaderado, aromático, lavanda, cítrico, fresco especiado', dec:[['5 ml',20000],['10 ml',35000]]},
   {id:'vainilla-dulce', n:'Vainilla Dulce', para:'mujer', fam:'dulce', tag:'Más vendido', forma:'redondo', color:['#fff1dc','#f7d6a8','#d69a5a'],
-   d:'Dulce y cálido, deja estela.', s:'Mandarina', c:'Caramelo, flor de azahar', f:'Vainilla, haba tonka', t:[['30 ml',60000],['50 ml',90000],['100 ml',140000]]},
+   d:'Dulce y cálido, deja estela.', s:'Mandarina', c:'Caramelo, flor de azahar', f:'Vainilla, haba tonka', t:[['30 ml',60000],['50 ml',90000],['100 ml',140000]],
+   ac:'avainillado, dulce, caramelo, floral blanco, cítrico', rec:true, dec:[['5 ml',20000],['10 ml',35000]]},
   {id:'brisa-citrica', n:'Brisa Cítrica', para:'unisex', fam:'citrico', forma:'alto', color:['#f4ffd0','#d7ef7a','#8fb22e'],
-   d:'Fresco y limpio, perfecto para el calor.', s:'Limón, toronja', c:'Neroli, té verde', f:'Almizcle', t:[['50 ml',80000],['100 ml',125000]]},
+   d:'Fresco y limpio, perfecto para el calor.', s:'Limón, toronja', c:'Neroli, té verde', f:'Almizcle', t:[['50 ml',80000],['100 ml',125000]],
+   ac:'cítrico, fresco, verde, floral blanco, almizclado'},
   {id:'oud-real', n:'Oud Real', para:'hombre', fam:'oriental', tag:'Árabe', forma:'gota', color:['#e7c9b8','#a86a4c','#5a2a18'],
-   d:'Intenso y duradero, estilo árabe.', s:'Azafrán', c:'Oud, rosa', f:'Cuero, pachulí', t:[['100 ml',160000]]},
+   d:'Intenso y duradero, estilo árabe.', s:'Azafrán', c:'Oud, rosa', f:'Cuero, pachulí', t:[['100 ml',160000]],
+   ac:'oud, cuero, rosas, cálido especiado, pachulí', rec:true, dec:[['5 ml',20000],['10 ml',35000]]},
   {id:'jazmin-noche', n:'Jazmín de Noche', para:'mujer', fam:'floral', forma:'gota', color:['#f2e6ff','#c9a8f0','#8558c4'],
-   d:'Floral intenso y sensual.', s:'Grosella negra', c:'Jazmín, tuberosa', f:'Ámbar, vainilla', t:[['50 ml',105000],['100 ml',160000]]},
+   d:'Floral intenso y sensual.', s:'Grosella negra', c:'Jazmín, tuberosa', f:'Ámbar, vainilla', t:[['50 ml',105000],['100 ml',160000]],
+   ac:'floral blanco, ámbar, avainillado, afrutado, dulce', dec:[['5 ml',20000],['10 ml',35000]]},
   {id:'marea', n:'Marea', para:'hombre', fam:'fresco', tag:'Nuevo', forma:'alto', color:['#d6fbff','#7fd6e6','#2b8fa8'],
-   d:'Acuático y deportivo.', s:'Notas marinas, menta', c:'Salvia, geranio', f:'Madera de cedro', t:[['50 ml',85000],['100 ml',130000]]},
+   d:'Acuático y deportivo.', s:'Notas marinas, menta', c:'Salvia, geranio', f:'Madera de cedro', t:[['50 ml',85000],['100 ml',130000]],
+   ac:'marino, fresco, aromático, amaderado, verde'},
   {id:'pachuli-terra', n:'Pachulí Terra', para:'unisex', fam:'amaderado', forma:'redondo', color:['#e3ecd6','#9fb380','#566b3a'],
-   d:'Terroso y moderno, para quien quiere destacar.', s:'Bergamota', c:'Pachulí, iris', f:'Musgo, vetiver', t:[['50 ml',115000],['100 ml',175000]]},
+   d:'Terroso y moderno, para quien quiere destacar.', s:'Bergamota', c:'Pachulí, iris', f:'Musgo, vetiver', t:[['50 ml',115000],['100 ml',175000]],
+   ac:'pachulí, terroso, amaderado, atalcado, cítrico'},
   {id:'cereza-chic', n:'Cereza Chic', para:'mujer', fam:'dulce', forma:'cuadrado', color:['#ffd6de','#f07a95','#b02a4c'],
-   d:'Juvenil, frutal y divertido.', s:'Cereza, frambuesa', c:'Almendra', f:'Praliné, almizcle', t:[['30 ml',55000],['50 ml',85000]]},
+   d:'Juvenil, frutal y divertido.', s:'Cereza, frambuesa', c:'Almendra', f:'Praliné, almizcle', t:[['30 ml',55000],['50 ml',85000]],
+   ac:'afrutado, dulce, almendrado, almizclado, avainillado', dec:[['5 ml',20000],['10 ml',35000]]},
   {id:'tabaco-miel', n:'Tabaco y Miel', para:'hombre', fam:'dulce', forma:'gota', color:['#f6e0c0','#d49a55','#7a4a1c'],
-   d:'Cálido y especiado, muy de noche.', s:'Canela', c:'Tabaco, miel', f:'Cacao, haba tonka', t:[['50 ml',125000],['100 ml',190000]]},
+   d:'Cálido y especiado, muy de noche.', s:'Canela', c:'Tabaco, miel', f:'Cacao, haba tonka', t:[['50 ml',125000],['100 ml',190000]],
+   ac:'tabaco, amielado, dulce, canela, cacao', dec:[['5 ml',20000],['10 ml',35000]]},
   {id:'te-blanco', n:'Té Blanco', para:'unisex', fam:'fresco', forma:'redondo', color:['#f7f7f2','#e2e0d3','#a8a48c'],
-   d:'Limpio y suave, huele a ropa recién lavada.', s:'Té blanco, limón', c:'Jazmín', f:'Almizcle blanco', t:[['30 ml',50000],['100 ml',115000]]}
+   d:'Limpio y suave, huele a ropa recién lavada.', s:'Té blanco, limón', c:'Jazmín', f:'Almizcle blanco', t:[['30 ml',50000],['100 ml',115000]],
+   ac:'fresco, verde, almizclado, cítrico, floral blanco'}
 ];
 
-const CATS = [['todos','Todos'],['mujer','Mujer'],['hombre','Hombre'],['unisex','Unisex']];
+/* precio del frasco (sin contar decants) y decants como tamaños extra */
+const minP = p => p.min;
+P.forEach(p => {
+  const dec = p.dec || [];
+  p.min = Math.min(...(p.t.length ? p.t : dec).map(x => x[1])); p.varios = p.t.length > 1;
+  p.t = [...p.t, ...dec.map(([l,v]) => ['Decant ' + l, v])];
+  p.acs = (p.ac || '').split(',').map(s => s.trim()).filter(Boolean);
+});
+const ACOL = {rosas:'#e8447a',floral:'#f08bb4','floral blanco':'#dfe6f2',atalcado:'#cbb3c9',almizclado:'#c3b2dc',afrutado:'#f4694c','ámbar':'#e08a2c','cálido especiado':'#cf5426',avainillado:'#f3dc9a',amaderado:'#a9713f',ahumado:'#948b91',aromático:'#5fa87c',lavanda:'#a592e6','cítrico':'#f0de4b','fresco especiado':'#9cc04a',fresco:'#8fdbe0',dulce:'#ee5367',caramelo:'#d08a3e',verde:'#5fae48',oud:'#94694e',cuero:'#a0593a','pachulí':'#8a8a4c',marino:'#4aa3d8',terroso:'#9a7f62',almendrado:'#dcb58c',tabaco:'#b07b45',amielado:'#eab03a',canela:'#c4622f',cacao:'#97593f'};
+const acordes = (p, n) => p.acs.slice(0, n).map((a,i) => `<li style="width:${100-i*11}%;background:${ACOL[a]||'#c9a15c'}">${esc(a)}</li>`).join('');
+
+const CATS = [['todos','Todos'],['rec','Recomendados'],['mujer','Mujer'],['hombre','Hombre'],['unisex','Unisex']];
 const FAMS = [['todas','Todas las familias'],['floral','Floral'],['dulce','Dulce'],['amaderado','Amaderado'],['oriental','Oriental'],['citrico','Cítrico'],['fresco','Fresco']];
 const FAMN = Object.fromEntries(FAMS), CATN = Object.fromEntries(CATS);
 
@@ -321,19 +361,19 @@ function bottle(p, uid){
 }
 
 /* filtros */
-let cat = 'todos', fam = 'todas', q = '', sort = 'dest';
+let cat = 'todos', fam = 'todas', q = '', sort = 'dest', soloDec = false;
 const chips = (el, list, cur) => el.innerHTML = list.map(([v,l]) => `<button type="button" data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join('');
 chips($('cats'), CATS, cat); chips($('fams'), FAMS, fam);
 $('cats').onclick = e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.v; chips($('cats'), CATS, cat); draw(); };
 $('fams').onclick = e => { const b = e.target.closest('button'); if (!b) return; fam = b.dataset.v; chips($('fams'), FAMS, fam); draw(); };
 $('q').oninput = e => { q = e.target.value.trim().toLowerCase(); draw(); };
+$('decs').onclick = e => { soloDec = !soloDec; e.currentTarget.setAttribute('aria-pressed', soloDec); draw(); };
 $('sort').onchange = e => { sort = e.target.value; draw(); };
 
-const minP = p => Math.min(...p.t.map(x => x[1]));
 function draw(){
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const qq = norm(q);
-  let list = P.filter(p => (cat==='todos'||p.para===cat) && (fam==='todas'||p.fam===fam) && (!qq || norm([p.n,p.d,p.s,p.c,p.f,FAMN[p.fam]].join(' ')).includes(qq)));
+  let list = P.filter(p => (cat==='todos'||(cat==='rec'?p.rec:p.para===cat)) && (!soloDec||p.dec) && (fam==='todas'||p.fam===fam) && (!qq || norm([p.n,p.d,p.s,p.c,p.f,p.ac||'',p.alt||'',FAMN[p.fam]].join(' ')).includes(qq)));
   if (sort==='asc') list.sort((a,b)=>minP(a)-minP(b));
   if (sort==='desc') list.sort((a,b)=>minP(b)-minP(a));
   if (sort==='az') list.sort((a,b)=>a.n.localeCompare(b.n,'es'));
@@ -344,10 +384,10 @@ function draw(){
       <div class="body">
         <div class="meta">${CATN[p.para]} · ${FAMN[p.fam]}</div>
         <h3>${esc(p.n)}</h3>
-        <div class="notes">${esc(p.c)} · ${esc(p.f)}</div>
-        <div class="foot"><div class="price"><small>${p.t.length>1?'desde ':''}</small>${cop(minP(p))}</div><button class="add" type="button" data-open="${p.id}">Ver y pedir</button></div>
+        ${p.alt?`<div class="notes">Alternativa a ${esc(p.alt)}</div>`:''}<ul class="ac" aria-label="Acordes principales">${acordes(p,3)}</ul>
+        <div class="foot"><div class="price"><small>${p.varios?'desde ':''}</small>${cop(minP(p))}${p.dec?`<span class="dec">Decant desde ${cop(Math.min(...p.dec.map(x=>x[1])))}</span>`:''}</div><button class="add" type="button" data-open="${p.id}">Ver y pedir</button></div>
       </div>
-    </article>`).join('') : '<p class="empty">No encontramos perfumes con ese filtro. Prueba con otra búsqueda.</p>';
+    </article>`).join('') : '<p class="empty">No encontramos perfumes con ese filtro. Prueba con otra búsqueda o cotízalo aquí abajo.</p>';
 }
 $('grid').onclick = e => { const b = e.target.closest('[data-open]'); if (b) openP(b.dataset.open); };
 
@@ -362,14 +402,18 @@ document.addEventListener('click', e => {
   if (a || g) toast(TIENDA.whatsapp ? 'Abriendo WhatsApp…' : 'Abriendo WhatsApp. El número de la tienda aún no está configurado.');
 }, true);
 
+/* cotizar un perfume que no está */
+$('cotiza').onsubmit = e => { e.preventDefault(); const v = $('cotq').value.trim(); if (!v){ $('cotq').focus(); return; } window.open(waUrl(`Hola ${TIENDA.nombre}, quiero cotizar este perfume: ${v}`), '_blank', 'noopener'); };
+
 /* ficha del perfume */
 let cur = null, size = 0, qty = 1, lastFocus = null;
 function openP(id){
   cur = P.find(p => p.id===id); if (!cur) return;
   size = 0; qty = 1; lastFocus = document.activeElement;
   $('mart').innerHTML = bottle(cur, 'm');
-  $('mmeta').textContent = CATN[cur.para] + ' · ' + FAMN[cur.fam] + (cur.tag ? ' · ' + cur.tag : '');
+  $('mmeta').textContent = CATN[cur.para] + ' · ' + FAMN[cur.fam] + (cur.tag ? ' · ' + cur.tag : '') + (cur.alt ? ' · Alternativa a ' + cur.alt : '');
   $('mname').textContent = cur.n; $('mdesc').textContent = cur.d;
+  $('mac').innerHTML = acordes(cur, 9); $('macw').hidden = !cur.acs.length;
   $('mpyr').innerHTML = [['Salida',cur.s],['Corazón',cur.c],['Fondo',cur.f]].map(([k,v])=>`<div><b>${k}</b><span>${esc(v)}</span></div>`).join('');
   drawM(); $('over').hidden = false; document.body.style.overflow = 'hidden'; $('mx').focus();
 }
